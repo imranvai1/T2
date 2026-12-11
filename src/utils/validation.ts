@@ -36,8 +36,13 @@ export function sanitizeSafeUrl(rawUrl: unknown, fallback = ''): string {
   if (!trimmed || trimmed.length > 500) return fallback;
   if (/[\s<>"'\\]/.test(trimmed)) return fallback;
 
-  // Allow safe root-relative or relative paths like /uploads/photo.jpg or /src/assets/... (never //evil.com)
-  if (trimmed.startsWith('/') || trimmed.startsWith('./') || trimmed.startsWith('src/')) {
+  // Allow safe root-relative or relative paths like /uploads/photo.jpg, ./assets/..., assets/..., or src/... (never //evil.com)
+  if (
+    trimmed.startsWith('/') ||
+    trimmed.startsWith('./') ||
+    trimmed.startsWith('src/') ||
+    trimmed.startsWith('assets/')
+  ) {
     if (trimmed.startsWith('//')) return fallback;
 
     // In a browser running on GitHub Pages (e.g. imranvai1.github.io/T2/), prefix the repo base (e.g. /T2/)
@@ -46,6 +51,9 @@ export function sanitizeSafeUrl(rawUrl: unknown, fallback = ''): string {
       const match = window.location.pathname.match(/^(\/[^/]+)/);
       if (match) {
         const repoBase = match[1];
+        if (trimmed.startsWith(`${repoBase}/`)) {
+          return trimmed;
+        }
         const cleanPath = trimmed.replace(/^\.?\/+/, '');
         return `${repoBase}/${cleanPath}`;
       }

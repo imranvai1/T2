@@ -52411,13 +52411,25 @@ async function authFetch(input, init = {}) {
 		headers
 	});
 }
+// src/assets/images/hero_dhaka_residence_1796953132189.jpg
+var hero_dhaka_residence_1796953132189_default = new URL("hero_dhaka_residence_1796953132189-2EPwpBBv.jpg", import.meta.url).href;
+// src/assets/images/prop_gulshan_penthouse_1796953133792.jpg
+var prop_gulshan_penthouse_1796953133792_default = new URL("prop_gulshan_penthouse_1796953133792-DkPWtPvJ.jpg", import.meta.url).href;
+// src/assets/images/prop_banani_villa_1796953133524.jpg
+var prop_banani_villa_1796953133524_default = new URL("prop_banani_villa_1796953133524-B_6z863H.jpg", import.meta.url).href;
+// src/assets/images/prop_baridhara_duplex_1796953133539.jpg
+var prop_baridhara_duplex_1796953133539_default = new URL("prop_baridhara_duplex_1796953133539-BFKKp6kV.jpg", import.meta.url).href;
+// src/assets/images/prop_commercial_tower_1796953136081.jpg
+var prop_commercial_tower_1796953136081_default = new URL("prop_commercial_tower_1796953136081-DIClrJmG.jpg", import.meta.url).href;
+// src/assets/images/cta_architectural_twilight_1796953133613.jpg
+var cta_architectural_twilight_1796953133613_default = new URL("cta_architectural_twilight_1796953133613-D3cjl74d.jpg", import.meta.url).href;
 // src/data/seedData.ts
-var IMG_HERO = "/src/assets/images/hero_dhaka_residence_1796953132189.jpg";
-var IMG_PENTHOUSE = "/src/assets/images/prop_gulshan_penthouse_1796953133792.jpg";
-var IMG_BANANI = "/src/assets/images/prop_banani_villa_1796953133524.jpg";
-var IMG_BARIDHARA = "/src/assets/images/prop_baridhara_duplex_1796953133539.jpg";
-var IMG_COMMERCIAL = "/src/assets/images/prop_commercial_tower_1796953136081.jpg";
-var IMG_CTA = "/src/assets/images/cta_architectural_twilight_1796953133613.jpg";
+var IMG_HERO = hero_dhaka_residence_1796953132189_default;
+var IMG_PENTHOUSE = prop_gulshan_penthouse_1796953133792_default;
+var IMG_BANANI = prop_banani_villa_1796953133524_default;
+var IMG_BARIDHARA = prop_baridhara_duplex_1796953133539_default;
+var IMG_COMMERCIAL = prop_commercial_tower_1796953136081_default;
+var IMG_CTA = cta_architectural_twilight_1796953133613_default;
 var DHAKA_LOCATIONS = [
 	{
 		name: "Uttara",
@@ -53281,11 +53293,15 @@ function sanitizeSafeUrl(rawUrl, fallback = "") {
 	const trimmed = rawUrl.replace(UNSAFE_CONTROL_CHARS_REGEX, "").trim();
 	if (!trimmed || trimmed.length > 500) return fallback;
 	if (/[\s<>"'\\]/.test(trimmed)) return fallback;
-	if (trimmed.startsWith("/") || trimmed.startsWith("./") || trimmed.startsWith("src/")) {
+	if (trimmed.startsWith("/") || trimmed.startsWith("./") || trimmed.startsWith("src/") || trimmed.startsWith("assets/")) {
 		if (trimmed.startsWith("//")) return fallback;
 		if (typeof window !== "undefined" && window.location.hostname.endsWith("github.io")) {
 			const match = window.location.pathname.match(/^(\/[^/]+)/);
-			if (match) return `${match[1]}/${trimmed.replace(/^\.?\/+/, "")}`;
+			if (match) {
+				const repoBase = match[1];
+				if (trimmed.startsWith(`${repoBase}/`)) return trimmed;
+				return `${repoBase}/${trimmed.replace(/^\.?\/+/, "")}`;
+			}
 		}
 		return trimmed;
 	}
@@ -53621,7 +53637,7 @@ async function saveProperty(property, actor) {
 	try {
 		const ref = Ye(db, "properties", id);
 		const existingSnap = await getDoc(ref);
-		const safeCover = sanitizeSafeUrl(property.coverImage, "/src/assets/images/prop_gulshan_penthouse_1796953133792.jpg");
+		const safeCover = sanitizeSafeUrl(property.coverImage, IMG_PENTHOUSE);
 		const safeGallery = (property.galleryImages || []).map((u) => sanitizeSafeUrl(u)).filter(Boolean).slice(0, 20);
 		const payload = {
 			...property,
@@ -53836,8 +53852,8 @@ async function moderateAdvertisement(ad, decision, options, actor) {
 				sqft: ad.sqft ?? 2200,
 				furnishing: ad.furnishing || "Unfurnished",
 				amenities: ["Verified Listing"],
-				coverImage: ad.images?.[0] || "/src/assets/images/prop_banani_villa_1796953133524.jpg",
-				galleryImages: ad.images && ad.images.length > 0 ? ad.images : ["/src/assets/images/prop_banani_villa_1796953133524.jpg"],
+				coverImage: ad.images?.[0] || IMG_BANANI,
+				galleryImages: ad.images && ad.images.length > 0 ? ad.images : [IMG_BANANI],
 				model3dPreset: ad.listingType === "Rent" ? "duplex" : "villa",
 				status: "Available",
 				isPremium: Boolean(options.isPremium),
@@ -72787,7 +72803,7 @@ var DhakaMapExplorer = ({ filteredItems }) => {
 								className: "w-60 text-[#18221B] p-0.5",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-										src: sanitizeSafeUrl(selectedProp.coverImage, "/src/assets/images/hero_dhaka_residence_1796953132189.jpg"),
+										src: sanitizeSafeUrl(selectedProp.coverImage, IMG_HERO),
 										alt: selectedProp.title,
 										className: "h-28 w-full rounded-lg object-cover"
 									}),
@@ -73290,7 +73306,7 @@ var HomePage = () => {
 								onClick: () => navigate(`/properties/${bentoHighlightA.slug}`),
 								className: "group relative aspect-square overflow-hidden bg-[#18221B] cursor-pointer",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-									src: sanitizeSafeUrl(bentoHighlightA.coverImage, "/src/assets/images/hero_dhaka_residence_1796953132189.jpg"),
+									src: sanitizeSafeUrl(bentoHighlightA.coverImage, IMG_HERO),
 									alt: bentoHighlightA.title,
 									loading: "lazy",
 									referrerPolicy: "no-referrer",
@@ -73321,7 +73337,7 @@ var HomePage = () => {
 								onClick: () => navigate(`/properties/${bentoHighlightB.slug}`),
 								className: "group relative aspect-square overflow-hidden bg-[#18221B] cursor-pointer",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-									src: sanitizeSafeUrl(bentoHighlightB.coverImage, "/src/assets/images/hero_dhaka_residence_1796953132189.jpg"),
+									src: sanitizeSafeUrl(bentoHighlightB.coverImage, IMG_HERO),
 									alt: bentoHighlightB.title,
 									loading: "lazy",
 									referrerPolicy: "no-referrer",
@@ -73333,7 +73349,7 @@ var HomePage = () => {
 								onClick: () => navigate(`/properties/${bentoHighlightC.slug}`),
 								className: "group relative aspect-square overflow-hidden bg-[#18221B] cursor-pointer",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-									src: sanitizeSafeUrl(bentoHighlightC.coverImage, "/src/assets/images/hero_dhaka_residence_1796953132189.jpg"),
+									src: sanitizeSafeUrl(bentoHighlightC.coverImage, IMG_HERO),
 									alt: bentoHighlightC.title,
 									loading: "lazy",
 									referrerPolicy: "no-referrer",
@@ -73364,7 +73380,7 @@ var HomePage = () => {
 								onClick: () => navigate(`/properties/${bentoHighlightD.slug}`),
 								className: "group relative aspect-square overflow-hidden bg-[#18221B] cursor-pointer",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-									src: sanitizeSafeUrl(bentoHighlightD.coverImage, "/src/assets/images/hero_dhaka_residence_1796953132189.jpg"),
+									src: sanitizeSafeUrl(bentoHighlightD.coverImage, IMG_HERO),
 									alt: bentoHighlightD.title,
 									loading: "lazy",
 									referrerPolicy: "no-referrer",
@@ -73579,7 +73595,7 @@ var HomePage = () => {
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 									className: "aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-										src: sanitizeSafeUrl(showcaseProperty.coverImage, "/src/assets/images/hero_dhaka_residence_1796953132189.jpg"),
+										src: sanitizeSafeUrl(showcaseProperty.coverImage, IMG_HERO),
 										alt: showcaseProperty.title,
 										loading: "lazy",
 										referrerPolicy: "no-referrer",
@@ -76913,7 +76929,7 @@ var AdminDashboardPage = () => {
 												children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 													className: "flex items-center gap-3",
 													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-														src: sanitizeSafeUrl(prop.coverImage, "/src/assets/images/hero_dhaka_residence_1796953132189.jpg"),
+														src: sanitizeSafeUrl(prop.coverImage, IMG_HERO),
 														alt: "",
 														referrerPolicy: "no-referrer",
 														className: "h-11 w-14 rounded object-cover bg-[#102B2B]"
@@ -77063,7 +77079,7 @@ var AdminDashboardPage = () => {
 								ad.images.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 									className: "flex gap-2.5 overflow-x-auto",
 									children: ad.images.map((img, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-										src: sanitizeSafeUrl(img, "/src/assets/images/hero_dhaka_residence_1796953132189.jpg"),
+										src: sanitizeSafeUrl(img, IMG_HERO),
 										alt: "",
 										referrerPolicy: "no-referrer",
 										className: "h-16 w-24 rounded object-cover border border-[#102B2B]/15"
@@ -77835,11 +77851,11 @@ var AdminDashboardPage = () => {
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 										className: "flex flex-wrap gap-2",
 										children: [
-											"/src/assets/images/prop_gulshan_penthouse_1796953133792.jpg",
-											"/src/assets/images/prop_banani_villa_1796953133524.jpg",
-											"/src/assets/images/prop_baridhara_duplex_1796953133539.jpg",
-											"/src/assets/images/prop_commercial_tower_1796953136081.jpg",
-											"/src/assets/images/hero_dhaka_residence_1796953132189.jpg"
+											IMG_PENTHOUSE,
+											IMG_BANANI,
+											IMG_BARIDHARA,
+											IMG_COMMERCIAL,
+											IMG_HERO
 										].map((sampleUrl) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 											type: "button",
 											onClick: () => setEditingProp((prev) => ({

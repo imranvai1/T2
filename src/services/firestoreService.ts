@@ -23,6 +23,8 @@ import {
 import {
   DEFAULT_ADVERTISING_PACKAGES,
   DEFAULT_SITE_CONTENT,
+  IMG_BANANI,
+  IMG_PENTHOUSE,
   INITIAL_SAMPLE_PROPERTIES,
 } from '../data/seedData';
 import type {
@@ -248,7 +250,7 @@ export async function saveProperty(
     const existingSnap = await getDoc(ref);
     const safeCover = sanitizeSafeUrl(
       property.coverImage,
-      '/src/assets/images/prop_gulshan_penthouse_1796953133792.jpg',
+      IMG_PENTHOUSE,
     );
     const safeGallery = (property.galleryImages || [])
       .map((u) => sanitizeSafeUrl(u))
@@ -542,12 +544,9 @@ export async function moderateAdvertisement(
         sqft: ad.sqft ?? 2200,
         furnishing: ad.furnishing || 'Unfurnished',
         amenities: ['Verified Listing'],
-        coverImage:
-          ad.images?.[0] || '/src/assets/images/prop_banani_villa_1796953133524.jpg',
+        coverImage: ad.images?.[0] || IMG_BANANI,
         galleryImages:
-          ad.images && ad.images.length > 0
-            ? ad.images
-            : ['/src/assets/images/prop_banani_villa_1796953133524.jpg'],
+          ad.images && ad.images.length > 0 ? ad.images : [IMG_BANANI],
         model3dPreset: ad.listingType === 'Rent' ? 'duplex' : 'villa',
         status: 'Available',
         isPremium: Boolean(options.isPremium),

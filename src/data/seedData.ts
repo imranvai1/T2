@@ -4,12 +4,19 @@ import type {
   SiteContentData,
 } from '../types/realEstate';
 
-export const IMG_HERO = '/src/assets/images/hero_dhaka_residence_1796953132189.jpg';
-export const IMG_PENTHOUSE = '/src/assets/images/prop_gulshan_penthouse_1796953133792.jpg';
-export const IMG_BANANI = '/src/assets/images/prop_banani_villa_1796953133524.jpg';
-export const IMG_BARIDHARA = '/src/assets/images/prop_baridhara_duplex_1796953133539.jpg';
-export const IMG_COMMERCIAL = '/src/assets/images/prop_commercial_tower_1796953136081.jpg';
-export const IMG_CTA = '/src/assets/images/cta_architectural_twilight_1796953133613.jpg';
+import heroImg from '../assets/images/hero_dhaka_residence_1796953132189.jpg';
+import penthouseImg from '../assets/images/prop_gulshan_penthouse_1796953133792.jpg';
+import bananiImg from '../assets/images/prop_banani_villa_1796953133524.jpg';
+import baridharaImg from '../assets/images/prop_baridhara_duplex_1796953133539.jpg';
+import commercialImg from '../assets/images/prop_commercial_tower_1796953136081.jpg';
+import ctaImg from '../assets/images/cta_architectural_twilight_1796953133613.jpg';
+
+export const IMG_HERO = heroImg;
+export const IMG_PENTHOUSE = penthouseImg;
+export const IMG_BANANI = bananiImg;
+export const IMG_BARIDHARA = baridharaImg;
+export const IMG_COMMERCIAL = commercialImg;
+export const IMG_CTA = ctaImg;
 
 export const DHAKA_LOCATIONS: Array<{
   name: string;

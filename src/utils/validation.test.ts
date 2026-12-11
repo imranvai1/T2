@@ -82,6 +82,8 @@ test('sanitizeSafeUrl permits https, http, and single-slash paths while blocking
     'https://cdn.example.com/photo.jpg',
   );
   assert.equal(sanitizeSafeUrl('/uploads/asset_1.png'), '/uploads/asset_1.png');
+  assert.equal(sanitizeSafeUrl('./assets/hero.jpg'), './assets/hero.jpg');
+  assert.equal(sanitizeSafeUrl('assets/hero.jpg'), 'assets/hero.jpg');
   assert.equal(sanitizeSafeUrl('javascript:alert(1)', '/fallback.jpg'), '/fallback.jpg');
   assert.equal(sanitizeSafeUrl('data:text/html,<script>alert(1)</script>'), '');
   assert.equal(sanitizeSafeUrl('//evil.example.com/payload.js'), '');
