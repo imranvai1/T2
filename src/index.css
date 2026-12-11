@@ -28,6 +28,11 @@
   h1, h2, h3, .font-editorial {
     font-family: var(--font-serif);
   }
+
+  img {
+    -webkit-user-drag: none;
+    user-select: none;
+  }
 }
 
 .tabular-nums {

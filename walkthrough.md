@@ -25,6 +25,8 @@
 | Input Sanitization & ID Validation | `src/utils/validation.ts`, `src/services/firestoreService.ts`, `src/context/AppContext.tsx` | All text inputs pass through `sanitizeText` (removing control and bidirectional override characters and clamping length), and Firestore/wishlist document IDs pass `isValidFirestoreId` (`^[a-zA-Z0-9_-]{1,128}$`). |
 | Database Access Control | `firestore.rules` | Deployed rules enforce role-based access (`User`, `Agent`, `Admin`, `SuperAdmin`), ownership checks on user profiles/advertisements/notifications, field allowlists (`hasOnly`), and bounds checks on `siteContent.payload` (`keys().size() <= 40`). |
 | Automated Dependency & Build Verification | `package.json`, `src/utils/validation.test.ts` | Dependency audit reported 0 known vulnerabilities across 509 packages; 14/14 unit tests, TypeScript check (`tsc --noEmit`), Vite build, and Firestore rules lint all passed. |
+| Source Code & Media Download Protection | `vite.config.ts`, `src/App.tsx`, `src/index.css` | Production builds disable source maps (`sourcemap: false`) and minify code via `esbuild` so raw TypeScript source files cannot be inspected or downloaded in DevTools; image dragging and right-click downloading on photography are blocked with protective user feedback. |
+| Anti-Probe & Cache Security | `server.ts` | Malicious probe paths (`.env`, `.git`, `wp-admin`, `.php`, backups) return immediate `404`; API responses set `Cache-Control: no-store, private` and `X-Download-Options: noopen` to prevent file caching or execution. |
 
 ---
 

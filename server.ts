@@ -126,6 +126,8 @@ function isAllowedOrigin(originHeader: string, req: Request): boolean {
 
 function applySecurityHeaders(req: Request, res: Response, next: NextFunction): void {
   res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Download-Options', 'noopen');
+  res.setHeader('X-XSS-Protection', '1; mode=block');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('X-Permitted-Cross-Domain-Policies', 'none');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(self), payment=()');
@@ -135,11 +137,28 @@ function applySecurityHeaders(req: Request, res: Response, next: NextFunction): 
   if (req.secure || req.get('x-forwarded-proto') === 'https') {
     res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   }
+
+  // Block malicious probe scanners (e.g. searching for .env, .git, config backups, php admin)
+  const lowerUrl = req.url.toLowerCase();
+  if (
+    lowerUrl.includes('.env') ||
+    lowerUrl.includes('.git') ||
+    lowerUrl.includes('wp-admin') ||
+    lowerUrl.includes('phpmyadmin') ||
+    lowerUrl.includes('.php') ||
+    lowerUrl.includes('.bak')
+  ) {
+    res.status(404).end();
+    return;
+  }
+
   next();
 }
 
 function apiCorsAndCsrfGuard(req: Request, res: Response, next: NextFunction): void {
   res.setHeader('Vary', 'Origin');
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+  res.setHeader('Pragma', 'no-cache');
   const origin = req.headers.origin;
   const isMutation = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method);
 

@@ -52,14 +52,38 @@ const MapsQuotaBanner: React.FC<{ onDismiss: () => void }> = ({ onDismiss }) => 
 );
 
 const AppRoutes: React.FC = () => {
-  const { currentPath } = useApp();
+  const { currentPath, pushToast } = useApp();
   const [quotaExceeded, setQuotaExceeded] = useState(false);
 
   useEffect(() => {
     const onQuota = () => setQuotaExceeded(true);
     window.addEventListener('gmp-quota-exceeded', onQuota);
-    return () => window.removeEventListener('gmp-quota-exceeded', onQuota);
-  }, []);
+
+    // Media & architecture photograph download protection
+    const handleContextMenu = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === 'IMG' || target.closest('img') || target.closest('[data-protected="media"]'))) {
+        e.preventDefault();
+        pushToast('Property photographs and architecture media are copyright protected by Taqwa Realtor Ltd.', 'info');
+      }
+    };
+
+    const handleDragStart = (e: DragEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && target.tagName === 'IMG') {
+        e.preventDefault();
+      }
+    };
+
+    window.addEventListener('contextmenu', handleContextMenu);
+    window.addEventListener('dragstart', handleDragStart);
+
+    return () => {
+      window.removeEventListener('gmp-quota-exceeded', onQuota);
+      window.removeEventListener('contextmenu', handleContextMenu);
+      window.removeEventListener('dragstart', handleDragStart);
+    };
+  }, [pushToast]);
 
   const pathname = currentPath.split('?')[0] || '/';
 
