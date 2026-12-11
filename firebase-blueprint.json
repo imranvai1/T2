@@ -1,0 +1,277 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile, preferences, and wishlist.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "role": {
+          "type": "string",
+          "enum": ["Customer", "Property Owner", "Agent", "Property Manager", "Content Manager", "Super Admin"]
+        },
+        "companyName": { "type": "string", "maxLength": 120 },
+        "bio": { "type": "string", "maxLength": 600 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "wishlist": { "type": "array", "description": "Bounded array up to 50 property IDs." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "wishlist", "createdAt", "updatedAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Role-based access control assignment for Taqwa Realtor Ltd. staff and agents.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "role": {
+          "type": "string",
+          "enum": ["Super Admin", "Property Manager", "Content Manager", "Agent"]
+        },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "active", "createdAt", "updatedAt"]
+    },
+    "Property": {
+      "title": "Property",
+      "description": "Real estate listing across Dhaka with specifications, status, promotional labels, and media.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "maxLength": 160, "pattern": "^[a-z0-9\\-]+$" },
+        "title": { "type": "string", "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 5000 },
+        "category": {
+          "type": "string",
+          "enum": ["Apartment", "Residential Flat", "Duplex", "Penthouse", "Luxury Residence", "Commercial Space", "Office", "Land", "Building"]
+        },
+        "listingType": { "type": "string", "enum": ["Sale", "Rent"] },
+        "priceBdt": { "type": "number" },
+        "location": { "type": "string", "maxLength": 80 },
+        "neighborhood": { "type": "string", "maxLength": 100 },
+        "division": { "type": "string", "maxLength": 60 },
+        "district": { "type": "string", "maxLength": 60 },
+        "address": { "type": "string", "maxLength": 240 },
+        "bedrooms": { "type": "number" },
+        "bathrooms": { "type": "number" },
+        "sqft": { "type": "number" },
+        "floorNumber": { "type": "string", "maxLength": 30 },
+        "totalFloors": { "type": "number" },
+        "parking": { "type": "number" },
+        "furnishing": { "type": "string", "enum": ["Furnished", "Semi-Furnished", "Unfurnished"] },
+        "amenities": { "type": "array" },
+        "coverImage": { "type": "string", "maxLength": 500 },
+        "galleryImages": { "type": "array" },
+        "floorPlanUrl": { "type": "string", "maxLength": 500 },
+        "videoTourUrl": { "type": "string", "maxLength": 500 },
+        "virtualTour360Url": { "type": "string", "maxLength": 500 },
+        "model3dPreset": { "type": "string", "enum": ["penthouse", "villa", "tower", "duplex", "none"] },
+        "model3dUrl": { "type": "string", "maxLength": 500 },
+        "nearbyFacilities": { "type": "array" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["Available", "Sold", "Rented", "Pending Approval", "Rejected", "Draft", "Archived"]
+        },
+        "isPremium": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "isVerified": { "type": "boolean" },
+        "isSampleDemo": { "type": "boolean" },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "agentUid": { "type": "string", "maxLength": 128 },
+        "agentName": { "type": "string", "maxLength": 120 },
+        "agentPhone": { "type": "string", "maxLength": 32 },
+        "agentEmail": { "type": "string", "maxLength": 160 },
+        "seoTitle": { "type": "string", "maxLength": 120 },
+        "seoDescription": { "type": "string", "maxLength": 300 },
+        "viewsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "slug", "title", "description", "category", "listingType", "priceBdt",
+        "location", "address", "bedrooms", "bathrooms", "sqft", "furnishing",
+        "amenities", "coverImage", "galleryImages", "status", "isPremium",
+        "isFeatured", "isVerified", "isSampleDemo", "viewsCount", "createdAt", "updatedAt"
+      ]
+    },
+    "AdvertisementSubmission": {
+      "title": "AdvertisementSubmission",
+      "description": "External property owner, developer, or agent listing submission awaiting admin review.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "submitterUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "submitterName": { "type": "string", "maxLength": 120 },
+        "submitterPhone": { "type": "string", "maxLength": 32 },
+        "submitterEmail": { "type": "string", "maxLength": 160 },
+        "ownershipInfo": { "type": "string", "maxLength": 300 },
+        "title": { "type": "string", "maxLength": 180 },
+        "category": { "type": "string", "maxLength": 60 },
+        "listingType": { "type": "string", "enum": ["Sale", "Rent"] },
+        "location": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 240 },
+        "priceBdt": { "type": "number" },
+        "bedrooms": { "type": "number" },
+        "bathrooms": { "type": "number" },
+        "sqft": { "type": "number" },
+        "furnishing": { "type": "string", "enum": ["Furnished", "Semi-Furnished", "Unfurnished"] },
+        "description": { "type": "string", "maxLength": 5000 },
+        "images": { "type": "array" },
+        "documents": { "type": "array" },
+        "packageId": { "type": "string", "maxLength": 80 },
+        "packageName": { "type": "string", "maxLength": 100 },
+        "packagePriceBdt": { "type": "number" },
+        "paymentReference": { "type": "string", "maxLength": 120 },
+        "paymentStatus": { "type": "string", "enum": ["Unpaid", "Pending Verification", "Paid"] },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected", "Corrections Requested"] },
+        "adminNotes": { "type": "string", "maxLength": 1000 },
+        "rejectionReason": { "type": "string", "maxLength": 1000 },
+        "publishedPropertyId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "submitterUid", "submitterName", "submitterPhone", "submitterEmail",
+        "ownershipInfo", "title", "category", "listingType", "location", "priceBdt",
+        "description", "images", "documents", "packageId", "packageName", "packagePriceBdt",
+        "paymentStatus", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "AdvertisingPackage": {
+      "title": "AdvertisingPackage",
+      "description": "Configurable advertising package for external submitters.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 100 },
+        "subtitle": { "type": "string", "maxLength": 180 },
+        "priceBdt": { "type": "number" },
+        "durationDays": { "type": "number" },
+        "featuredIncluded": { "type": "boolean" },
+        "premiumIncluded": { "type": "boolean" },
+        "features": { "type": "array" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "priceBdt", "durationDays", "featuredIncluded", "premiumIncluded", "features", "active", "sortOrder", "updatedAt"]
+    },
+    "PropertyInquiry": {
+      "title": "PropertyInquiry",
+      "description": "Customer inquiry for a property or consultation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "propertyId": { "type": "string", "maxLength": 128 },
+        "propertyTitle": { "type": "string", "maxLength": 180 },
+        "propertySlug": { "type": "string", "maxLength": 160 },
+        "inquiryType": { "type": "string", "enum": ["Property", "General", "Valuation", "Consultation"] },
+        "submitterUid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "email": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 2000 },
+        "preferredVisitDate": { "type": "string", "maxLength": 40 },
+        "assignedAgentUid": { "type": "string", "maxLength": 128 },
+        "leadStatus": { "type": "string", "enum": ["New", "Contacted", "Site Visit Scheduled", "Negotiating", "Closed", "Archived"] },
+        "internalNotes": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "inquiryType", "name", "phone", "email", "message", "leadStatus", "createdAt", "updatedAt"]
+    },
+    "SiteContent": {
+      "title": "SiteContent",
+      "description": "CMS-editable content blocks (hero, company info, testimonials, FAQs, locations, services).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "payload": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "payload", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User and admin approval status notifications.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientUid": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 500 },
+        "type": { "type": "string", "enum": ["submission", "approval", "inquiry", "system"] },
+        "read": { "type": "boolean" },
+        "link": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "recipientUid", "title", "message", "type", "read", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative action audit trail.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "actorRole": { "type": "string", "maxLength": 60 },
+        "action": { "type": "string", "maxLength": 120 },
+        "targetType": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "actorEmail", "actorRole", "action", "targetType", "targetId", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account documents containing PII and saved wishlist."
+    },
+    "/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "RBAC staff directory mapping UIDs to admin/manager/agent roles."
+    },
+    "/properties/{propertyId}": {
+      "schema": { "$ref": "#/entities/Property" },
+      "description": "Property listings across Dhaka."
+    },
+    "/advertisements/{adId}": {
+      "schema": { "$ref": "#/entities/AdvertisementSubmission" },
+      "description": "External property advertisement submissions awaiting moderation."
+    },
+    "/advertisingPackages/{packageId}": {
+      "schema": { "$ref": "#/entities/AdvertisingPackage" },
+      "description": "Configurable advertising packages and pricing."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/PropertyInquiry" },
+      "description": "Property and consultation customer inquiries."
+    },
+    "/siteContent/{docId}": {
+      "schema": { "$ref": "#/entities/SiteContent" },
+      "description": "CMS-managed homepage, company, service, testimonial, FAQ, and SEO settings."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User and admin notifications for submission status updates."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable audit log of sensitive administrative actions."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Taqwa Realtor Ltd. — Luxury Real Estate Dhaka",
+  "description": "Where Luxury Meets Living. Discover premier residential apartments, penthouses, commercial spaces, interactive 3D property tours, and verified real estate listings across Dhaka with Taqwa Realtor Ltd.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
