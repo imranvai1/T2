@@ -74,13 +74,21 @@ const AppContext = createContext<AppContextValue | null>(null);
 
 const GUEST_WISHLIST_KEY = 'taqwa_guest_wishlist_v1';
 
+function getInitialAppPath(): string {
+  if (typeof window === 'undefined') return '/';
+  if (window.location.hash && window.location.hash.startsWith('#/')) {
+    return window.location.hash.slice(1);
+  }
+  let p = window.location.pathname;
+  if (window.location.hostname.endsWith('github.io')) {
+    p = p.replace(/^\/[^/]+/, '');
+    if (!p || p === '') p = '/';
+  }
+  return p + window.location.search;
+}
+
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [currentPath, setCurrentPath] = useState<string>(() => {
-    if (typeof window !== 'undefined') {
-      return window.location.pathname + window.location.search;
-    }
-    return '/';
-  });
+  const [currentPath, setCurrentPath] = useState<string>(() => getInitialAppPath());
 
   const [authReady, setAuthReady] = useState(false);
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
@@ -125,6 +133,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const navigate = useCallback((path: string) => {
     if (typeof window !== 'undefined') {
+      if (window.location.hostname.endsWith('github.io')) {
+        window.location.hash = path;
+        setCurrentPath(path);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
       window.history.pushState({}, '', path);
       setCurrentPath(path);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -132,11 +146,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   useEffect(() => {
-    const onPopState = () => {
-      setCurrentPath(window.location.pathname + window.location.search);
+    const onRoute = () => {
+      setCurrentPath(getInitialAppPath());
     };
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
+    window.addEventListener('popstate', onRoute);
+    window.addEventListener('hashchange', onRoute);
+    return () => {
+      window.removeEventListener('popstate', onRoute);
+      window.removeEventListener('hashchange', onRoute);
+    };
   }, []);
 
   const refreshCatalog = useCallback(async () => {
