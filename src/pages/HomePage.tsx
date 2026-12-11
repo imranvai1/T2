@@ -13,9 +13,11 @@ import {
   IMG_BARIDHARA,
   IMG_COMMERCIAL,
   IMG_CTA,
+  IMG_HERO,
   IMG_PENTHOUSE,
 } from '../data/seedData';
 import { DEFAULT_FILTERS } from '../utils/propertyFilters';
+import { sanitizeSafeUrl } from '../utils/validation';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -49,42 +51,42 @@ export const HomePage: React.FC = () => {
   const heroSlides: HeroSlide[] = [
     {
       id: 'slide-1',
-      image: siteContent.heroImage,
+      image: sanitizeSafeUrl(siteContent.heroImage, IMG_HERO),
       area: 'Gulshan-2 · Dhaka',
       headline: siteContent.heroHeadline,
       quote: '“Where luxury meets living across Dhaka’s finest lakeside addresses.”',
     },
     {
       id: 'slide-2',
-      image: IMG_PENTHOUSE,
+      image: sanitizeSafeUrl(IMG_PENTHOUSE, IMG_HERO),
       area: 'Gulshan Lakeview',
       headline: 'Skyline Calm Above the Water.',
       quote: '“Sunlit penthouses crafted for stillness, privacy, and lasting grace.”',
     },
     {
       id: 'slide-3',
-      image: IMG_BARIDHARA,
+      image: sanitizeSafeUrl(IMG_BARIDHARA, IMG_HERO),
       area: 'Baridhara Enclave',
       headline: 'Quiet Craft in Diplomatic Streets.',
       quote: '“Natural timber, warm stone, and verified deeds built for generations.”',
     },
     {
       id: 'slide-4',
-      image: IMG_BANANI,
+      image: sanitizeSafeUrl(IMG_BANANI, IMG_HERO),
       area: 'Banani Block F',
       headline: 'Private Terraces in Green Light.',
       quote: '“Designed around open air, leafy views, and effortless family life.”',
     },
     {
       id: 'slide-5',
-      image: IMG_COMMERCIAL,
+      image: sanitizeSafeUrl(IMG_COMMERCIAL, IMG_HERO),
       area: 'Gulshan Avenue',
       headline: 'Signature Addresses That Endure.',
       quote: '“Every Taqwa Realtor home and landmark floor vetted with complete care.”',
     },
     {
       id: 'slide-6',
-      image: IMG_CTA,
+      image: sanitizeSafeUrl(IMG_CTA, IMG_HERO),
       area: 'Bashundhara R/A',
       headline: 'Evening Light, Peaceful Spaces.',
       quote: '“Trusted guidance from your first private viewing to final handover.”',
@@ -185,7 +187,7 @@ export const HomePage: React.FC = () => {
             <AnimatePresence mode="sync" initial={false}>
               <motion.img
                 key={activeSlide.id}
-                src={activeSlide.image}
+                src={sanitizeSafeUrl(activeSlide.image, IMG_HERO)}
                 alt={activeSlide.headline}
                 referrerPolicy="no-referrer"
                 initial={{ opacity: 0, scale: 1.07 }}
@@ -297,7 +299,7 @@ export const HomePage: React.FC = () => {
                     >
                       <div className="h-9 sm:h-11 w-full md:w-14 shrink-0 overflow-hidden rounded-lg">
                         <img
-                          src={slide.image}
+                          src={sanitizeSafeUrl(slide.image, IMG_HERO)}
                           alt={slide.area}
                           referrerPolicy="no-referrer"
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -426,7 +428,7 @@ export const HomePage: React.FC = () => {
                 className="group relative aspect-square overflow-hidden bg-[#18221B] cursor-pointer"
               >
                 <img
-                  src={bentoHighlightA.coverImage}
+                  src={sanitizeSafeUrl(bentoHighlightA.coverImage, IMG_HERO)}
                   alt={bentoHighlightA.title}
                   loading="lazy"
                   referrerPolicy="no-referrer"
@@ -466,7 +468,7 @@ export const HomePage: React.FC = () => {
                 className="group relative aspect-square overflow-hidden bg-[#18221B] cursor-pointer"
               >
                 <img
-                  src={bentoHighlightB.coverImage}
+                  src={sanitizeSafeUrl(bentoHighlightB.coverImage, IMG_HERO)}
                   alt={bentoHighlightB.title}
                   loading="lazy"
                   referrerPolicy="no-referrer"
@@ -482,7 +484,7 @@ export const HomePage: React.FC = () => {
                 className="group relative aspect-square overflow-hidden bg-[#18221B] cursor-pointer"
               >
                 <img
-                  src={bentoHighlightC.coverImage}
+                  src={sanitizeSafeUrl(bentoHighlightC.coverImage, IMG_HERO)}
                   alt={bentoHighlightC.title}
                   loading="lazy"
                   referrerPolicy="no-referrer"
@@ -522,7 +524,7 @@ export const HomePage: React.FC = () => {
                 className="group relative aspect-square overflow-hidden bg-[#18221B] cursor-pointer"
               >
                 <img
-                  src={bentoHighlightD.coverImage}
+                  src={sanitizeSafeUrl(bentoHighlightD.coverImage, IMG_HERO)}
                   alt={bentoHighlightD.title}
                   loading="lazy"
                   referrerPolicy="no-referrer"
@@ -706,7 +708,7 @@ export const HomePage: React.FC = () => {
       {/* F. QUIET SPACE BANNER */}
       <section className="editorial-reveal relative flex min-h-[46vh] sm:min-h-[52vh] items-center justify-center overflow-hidden bg-[#141D17] px-4 py-20 sm:py-24 text-center">
         <img
-          src={siteContent.ctaImage}
+          src={sanitizeSafeUrl(siteContent.ctaImage, IMG_CTA)}
           alt="Quiet glass home in Dhaka at dusk"
           loading="lazy"
           referrerPolicy="no-referrer"
@@ -765,7 +767,7 @@ export const HomePage: React.FC = () => {
                 >
                   <div className="aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden">
                     <img
-                      src={showcaseProperty.coverImage}
+                      src={sanitizeSafeUrl(showcaseProperty.coverImage, IMG_HERO)}
                       alt={showcaseProperty.title}
                       loading="lazy"
                       referrerPolicy="no-referrer"
